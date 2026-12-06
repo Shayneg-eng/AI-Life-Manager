@@ -349,6 +349,7 @@ All three are plain Python 3 with no extra packages. Run them with `python3 -I` 
 
 ```
 README.md                 this file: read first
+LICENSE                   MIT license: free to use, copy and change
 PROJECT-INSTRUCTIONS.md   the short text to paste into your AI assistant's instructions
 .gitignore                keeps filled-in copies out of git
 brain/                    the blank brain: copy this folder and make it yours
