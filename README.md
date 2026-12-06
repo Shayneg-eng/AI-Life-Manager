@@ -4,13 +4,15 @@ I built this for my own life and then stripped out everything personal so anyone
 
 Nothing in here belongs to a particular person, school, employer or app. Every personal detail is a fill-in, which is a name in square brackets like `[user-first-name]`, and the value for each one lives in a single file, `brain/10 reference/about-me.md`. Every place the assistant should look is a row in a Sources table in that same file, so you can plug in whatever you use and leave out the rest.
 
-If you set it up yourself, read this whole file once before you start. It takes about ten minutes and it'll save you a lot of backtracking. If you'd rather have your assistant do the setup, skip to the next section.
+Setup is mildly intense, and I'd rather tell you that up front. Everything you give the assistant, from your time zone to the apps you use to how you like to be talked to, helps it do a better job for you, so it needs to know a lot. None of it is hard, but it adds up to about 30 minutes.
+
+The easiest way to set it up is to have Claude or another LLM service do it for you. It can ask you every question it needs to make this work best for you, so you never have to fill in a table by hand. If you'd rather do it yourself, read this whole file once first. It takes about ten minutes and it'll save you a lot of backtracking.
 
 ---
 
 ## Set it up with your assistant
 
-The fastest way is to let your assistant do it. Open your AI assistant, give it the link to this repo and paste something like this:
+Open your AI assistant, give it the link to this repo and paste something like this:
 
 ```
 Set up the AI Life Manager from https://github.com/Shayneg-eng/AI-Life-Manager for me.
