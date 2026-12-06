@@ -19,7 +19,7 @@ Set up the AI Life Manager from https://github.com/Shayneg-eng/AI-Life-Manager f
 Read the README first and follow the section for the assistant doing the setup.
 ```
 
-It'll read this README, ask you where to keep the folder, copy everything over and walk you through a setup interview that takes about ten minutes. Connect the assistant to wherever you want the folder to live before you start, and I recommend Google Drive for that. Every assistant is different, so if yours can't open the link, download the repo as a zip from GitHub and attach that instead.
+It'll read this README, ask you where to keep the folder, copy everything over and walk you through a setup interview that takes about 15 minutes. The interview asks about your life, the people you deal with and everything on your plate, so the assistant starts off already doing well. Connect the assistant to wherever you want the folder to live before you start, and I recommend Google Drive for that. Every assistant is different, so if yours can't open the link, download the repo as a zip from GitHub and attach that instead.
 
 ## For the assistant doing the setup
 
@@ -32,9 +32,9 @@ This section is for you, the AI assistant, if the person asked you to set this u
 5. Create the folders and every file in the person's storage, keeping every name and folder exactly as it is, because the instructions refer to files by name. Copy only `brain/`, and skip the `.gitkeep` file. The README, LICENSE and the rest of the repo stay behind. Never change this repo and never put anything about the person into it.
 6. Set `[brain-location]` and `[edit-method]` in `brain/10 reference/about-me.md`. Use `in place` if you can overwrite files and `replace-and-keep-old` if you can't, and test it once on a single file.
 7. Put the text of `PROJECT-INSTRUCTIONS.md` below the line wherever you read your instructions, with the sentence about where the brain lives filled in. If you can't set instructions yourself, give the person the filled-in text and tell them exactly where to paste it. Say which of the two you did.
-8. Run the setup interview in `INSTRUCTIONS 10 setup-interview.md`.
+8. Run the setup interview in `INSTRUCTIONS 10 setup-interview.md`, and do all of it. The questions about the person's life, their people and how they like to work, the brain dump and the prefill from their tools are what make the first daily run useful, so don't stop after `about-me.md`.
 9. Check your work before you say it's done. The number of files in their storage should match the number in `brain/`, minus the `.gitkeep`. Read two of them back to confirm the content. Run `fill_in.py --check`, or read `about-me.md` if you have no shell, and list anything still marked FILL IN. Then offer a first daily run and say which sources you can read and which you can't.
-10. Tell the person in a few sentences what you set up, where it lives and what's left for them to do.
+10. Tell the person in a few sentences what you set up, where it lives and what's left for them to do. If you used Drive, also tell them that the .md files will pile up on the Drive website, and that changing "Last modified by me" to "Last opened by me" there stops that.
 
 Never enter a password or a two-factor code, never send anything on the person's behalf, and if a step can't be done, say so plainly instead of skipping it.
 
@@ -96,7 +96,7 @@ This is the short version, and section 6 goes through each step in more detail.
 1. Copy the `brain/` folder somewhere the assistant can reach, and rename it if you want.
 2. Make a new AI project and paste in the text of [`PROJECT-INSTRUCTIONS.md`](PROJECT-INSTRUCTIONS.md) below the line. Fill in the one sentence about where your brain lives.
 3. Connect the assistant to the folder, and to any apps you want it to read.
-4. Say "Set me up." The assistant reads `INSTRUCTIONS 10 setup-interview.md`, asks a few short questions and fills in `about-me.md` for you.
+4. Say "Set me up." The assistant reads `INSTRUCTIONS 10 setup-interview.md`, asks about your life, your people and what's on your plate, and fills in `about-me.md` and your first lists for you.
 5. Say "Let's do today's run" and watch the first one. Tell it what's wrong.
 
 When you say "change how this works", the assistant edits the instruction files for you, so you shouldn't need to touch them yourself.
@@ -173,7 +173,7 @@ Keep the optional modules you want and remove the rest, which section 9 covers. 
 
 ### Step 6: Add your first real content
 
-Tell the assistant about your life in plain words. "My goals this year are ..." goes in `goals.md`, and "every day I want to ..." goes in `01 todo/recurring.md`. "Don't ever track newsletters or my family's emails" goes in `01 todo/not-tracking.md`, and "I'm working on a thesis" becomes a file in `02 projects/`.
+The setup interview already asks for most of this, including a brain dump of everything you're keeping in your head, so you mostly use this step later when something new comes up. Tell the assistant about your life in plain words. "My goals this year are ..." goes in `goals.md`, and "every day I want to ..." goes in `01 todo/recurring.md`. "Don't ever track newsletters or my family's emails" goes in `01 todo/not-tracking.md`, and "I'm working on a thesis" becomes a file in `02 projects/`.
 
 ### Step 7: Do a first daily run
 
@@ -291,6 +291,8 @@ You can also ask "remove the school module" or "turn off the nightly question", 
 ## 11. Where to store it and the edit method
 
 I recommend Google Drive. The assistant can edit the folder from anywhere, so you can add a task from your phone on the bus and it's there when you sit down at your computer. The one catch is that many Drive connectors can't overwrite a text file, which is why `replace-and-keep-old` exists, and the assistant handles that for you.
+
+Drive has one annoying side effect, which is that all the .md files show up on the Drive website because the assistant keeps editing them. You can get rid of them there by changing "Last modified by me" to "Last opened by me". Google moves things around a lot, so the wording or the spot might be a little different when you look.
 
 | Where | How the assistant gets to it | `[edit-method]` |
 |---|---|---|

@@ -14,7 +14,7 @@ The procedures the assistant follows. Read this before reading or writing in thi
 | INSTRUCTIONS 07 alerts.md | Where an alerting assistant looks, when it alerts, what it may write | Alert runs |
 | INSTRUCTIONS 08 file-formats.md | Templates for every kind of file | Creating or changing a file |
 | INSTRUCTIONS 09 run-checklist.md | The completeness gate for every daily run | Start and end of every daily run |
-| INSTRUCTIONS 10 setup-interview.md | First-time setup: asks questions and fills in about-me.md | The first time, and when something big changes |
+| INSTRUCTIONS 10 setup-interview.md | First-time setup: asks questions, fills in about-me.md and seeds the first lists | The first time, and when something big changes |
 | 01 tools/ | when.py (weekdays, business days, time-zone conversion), todo_lint.py (date and format check for 01 todo / todo.md), fill_in.py (replace fill-ins with their values) | When a step needs a script |
 
 INSTRUCTIONS 01 AI assistant.md sits at the top level, not here.

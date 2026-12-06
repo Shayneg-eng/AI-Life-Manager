@@ -100,7 +100,7 @@ Edit method for this folder: [edit-method]
 - INSTRUCTIONS 07 alerts.md (where an alerting assistant looks and when it alerts)
 - INSTRUCTIONS 08 file-formats.md (templates for every kind of file)
 - INSTRUCTIONS 09 run-checklist.md (the completeness gate for every daily run)
-- INSTRUCTIONS 10 setup-interview.md (first-time setup: fills in about-me.md by asking questions)
+- INSTRUCTIONS 10 setup-interview.md (first-time setup: asks questions, fills in about-me.md and seeds the first lists)
 
 ## Freshness
 
