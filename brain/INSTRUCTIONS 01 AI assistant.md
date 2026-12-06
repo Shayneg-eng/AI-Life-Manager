@@ -61,7 +61,7 @@ Edit method for this folder: [edit-method]
 - Dates are written in the format [date-format] (for example [date-example]), always with the weekday. Times are written like [time-format], in [timezone-label]. Compute dates, never estimate. If [user-first-name] says they are traveling, ask which time zone to use and note it here.
 - Every to-do line must stand on its own: who, what, when, where.
 - Label guesses "(inferred)". Take [user-first-name]'s word over a guess.
-- Ask only what only [user-first-name] can answer. A question they have answered stays answered (06 nightly / answered.md).
+- Ask only what only [user-first-name] can answer. A question they have answered stays answered (06 nightly / answered.md). Ask one question at a time. When the interface has a popup or multiple-choice question tool, put exactly one question in each popup, wait for the answer, and only then ask the next. Never bundle several questions into one popup, because it is easy to submit the whole thing by accident with only the first one answered.
 
 ## Standing rules
 

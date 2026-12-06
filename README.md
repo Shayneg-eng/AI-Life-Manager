@@ -38,6 +38,8 @@ This section is for you, the AI assistant, if the person asked you to set this u
 
 Never enter a password or a two-factor code, never send anything on the person's behalf, and if a step can't be done, say so plainly instead of skipping it.
 
+Ask the person one question at a time. If you use a popup or multiple-choice tool, put exactly one question in each popup and wait for the answer before you ask the next. Someone already hit enter on a popup with three questions bundled together and it submitted with only the first one answered, so this matters.
+
 What you do depends on what you have:
 
 | You have | Do this |
