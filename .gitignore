@@ -1,0 +1,6 @@
+# Your filled-in brain is personal. Never commit it to a public repository.
+brain-filled/
+brain-mine/
+*.local
+.DS_Store
+__pycache__/
