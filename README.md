@@ -4,7 +4,46 @@ I built this for my own life and then stripped out everything personal so anyone
 
 Nothing in here belongs to a particular person, school, employer or app. Every personal detail is a fill-in, which is a name in square brackets like `[user-first-name]`, and the value for each one lives in a single file, `brain/10 reference/about-me.md`. Every place the assistant should look is a row in a Sources table in that same file, so you can plug in whatever you use and leave out the rest.
 
-Read this whole file once before you start. It takes about ten minutes and it'll save you a lot of backtracking.
+If you set it up yourself, read this whole file once before you start. It takes about ten minutes and it'll save you a lot of backtracking. If you'd rather have your assistant do the setup, skip to the next section.
+
+---
+
+## Set it up with your assistant
+
+The fastest way is to let your assistant do it. Open your AI assistant, give it the link to this repo and paste something like this:
+
+```
+Set up the AI Life Manager from https://github.com/Shayneg-eng/AI-Life-Manager for me.
+Read the README first and follow the section for the assistant doing the setup.
+```
+
+It'll read this README, ask you where to keep the folder, copy everything over and walk you through a setup interview that takes about ten minutes. Connect the assistant to wherever you want the folder to live before you start, and I recommend Google Drive for that. Every assistant is different, so if yours can't open the link, download the repo as a zip from GitHub and attach that instead.
+
+## For the assistant doing the setup
+
+This section is for you, the AI assistant, if the person asked you to set this up. If they asked for something else, ignore it.
+
+1. Read this whole README, then `brain/INSTRUCTIONS 01 AI assistant.md` and `brain/07 how-it-works/INSTRUCTIONS 10 setup-interview.md`.
+2. Check what you can do. Look for file tools, a Drive or other storage connector, a shell, a browser and a web fetch tool.
+3. Ask where the folder should live, in one short question. Recommend Google Drive if you have a Drive connector, because then the person can reach their brain from any device. Use a local folder if you have file tools and no connector. Don't ask anything your tools can already tell you.
+4. Get the contents of `brain/` from this repo. With a shell, clone `https://github.com/Shayneg-eng/AI-Life-Manager`. With only a web fetch tool, list the files at `https://api.github.com/repos/Shayneg-eng/AI-Life-Manager/git/trees/main?recursive=1` and fetch each one from `https://raw.githubusercontent.com/Shayneg-eng/AI-Life-Manager/main/<path>`. With neither, ask the person to attach the repo as a zip.
+5. Create the folders and every file in the person's storage, keeping every name and folder exactly as it is, because the instructions refer to files by name. Copy only `brain/`, and skip the `.gitkeep` file. The README, LICENSE and the rest of the repo stay behind. Never change this repo and never put anything about the person into it.
+6. Set `[brain-location]` and `[edit-method]` in `brain/10 reference/about-me.md`. Use `in place` if you can overwrite files and `replace-and-keep-old` if you can't, and test it once on a single file.
+7. Put the text of `PROJECT-INSTRUCTIONS.md` below the line wherever you read your instructions, with the sentence about where the brain lives filled in. If you can't set instructions yourself, give the person the filled-in text and tell them exactly where to paste it. Say which of the two you did.
+8. Run the setup interview in `INSTRUCTIONS 10 setup-interview.md`.
+9. Check your work before you say it's done. The number of files in their storage should match the number in `brain/`, minus the `.gitkeep`. Read two of them back to confirm the content. Run `fill_in.py --check`, or read `about-me.md` if you have no shell, and list anything still marked FILL IN. Then offer a first daily run and say which sources you can read and which you can't.
+10. Tell the person in a few sentences what you set up, where it lives and what's left for them to do.
+
+Never enter a password or a two-factor code, never send anything on the person's behalf, and if a step can't be done, say so plainly instead of skipping it.
+
+What you do depends on what you have:
+
+| You have | Do this |
+|---|---|
+| A Drive connector | Create the folders and files in Drive, and use `replace-and-keep-old` unless the connector can overwrite a text file |
+| File tools and a folder on the person's computer | Clone the repo, copy `brain/` into the folder they pick and use `in place` |
+| Another cloud folder or notes connector | Treat it like Drive and test which edit method it allows |
+| No file access at all | Say so. You can run the setup interview and give the person the finished `about-me.md` to save, but you can't run the brain yourself, so suggest an assistant that has file access |
 
 ---
 
@@ -44,7 +83,7 @@ There are a few optional extras: a nightly question, a weekly tidy, alerts befor
 
 You need an AI assistant that can read and write files. Ideally it can also reach your apps, because the more it can read, the more useful the daily run is. I wrote the instructions for Claude, using a Claude Project with connectors, but they're plain text so any capable assistant with file access should be able to follow them. I haven't tried it with anything else though, so treat that as a guess. Apps without a connector can be read through a signed-in browser, or you can paste the contents in yourself.
 
-You also need somewhere to keep the folder, and I recommend Google Drive. It makes it really easy to have an AI assistant edit your brain from anywhere, because the folder lives in the cloud and you can talk to the assistant from your phone or any computer without moving files around. A folder on your computer or a git repository works too, but then the assistant can only reach it from the machine the folder is on. Section 11 covers how each choice changes the way files get edited.
+You also need somewhere to keep the folder, and I recommend Google Drive. It makes it really easy to have an AI assistant edit your brain from anywhere, because the folder lives in the cloud and you can talk to the assistant from your phone or any computer without moving files around. A folder on your computer or a git repository works fine too, but it's way better in the cloud. Local means the assistant can only reach the folder from that one machine, and a cloud folder also lets a scheduled run work while your computer is off. I haven't tested every setup, so Drive is the one I can vouch for. Section 11 covers how each choice changes the way files get edited.
 
 Setup takes about 30 minutes and the assistant does most of the typing. Python 3 is optional and only matters if you want the three small scripts in `brain/07 how-it-works/01 tools/`. You don't need to know how to code.
 
@@ -327,6 +366,8 @@ The template says every run is a full sweep, every day, and that might be too mu
 README.md                 This file, read first
 LICENSE                   MIT license, free to use, copy and change
 PROJECT-INSTRUCTIONS.md   The short text to paste into your AI assistant's instructions
+AGENTS.md                 What an AI assistant should do when it's pointed at this repo
+CLAUDE.md                 Points Claude Code at AGENTS.md
 .gitignore                Keeps filled-in copies out of git
 brain/                    The blank brain, so copy this folder and make it yours
 ```
